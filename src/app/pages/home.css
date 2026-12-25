@@ -1,0 +1,210 @@
+/* ── Hero ───────────────────────────────────────────────── */
+
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--stroke);
+  padding: var(--space-3xl) 0;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.hero-name {
+  margin-top: var(--space-sm);
+  font-size: clamp(40px, 6.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero-name span {
+  display: block;
+}
+
+.hero-tagline {
+  margin-top: var(--space-md);
+  max-width: 520px;
+  font-size: 18px;
+}
+
+.hero-contacts {
+  margin-top: var(--space-lg);
+}
+
+.hero-contacts .chip {
+  min-height: 36px;
+  text-decoration: none;
+}
+
+.hero-contacts a.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--control-stroke);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.hero-photo {
+  padding: var(--space-xs);
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-float);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+/* ── Stats ──────────────────────────────────────────────── */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.stat {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ── About ──────────────────────────────────────────────── */
+
+.about-body {
+  max-width: 860px;
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Timeline ───────────────────────────────────────────── */
+
+.timeline {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+
+/* The line that joins one badge to the next. */
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: calc(-1 * var(--space-md));
+  width: 2px;
+  background: var(--stroke);
+}
+
+.timeline-card {
+  display: grid;
+  gap: var(--space-xxs);
+  justify-items: start;
+}
+
+.timeline-desc {
+  margin: var(--space-xs) 0;
+}
+
+/* ── Skills ─────────────────────────────────────────────── */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* ── Publications ───────────────────────────────────────── */
+
+.publication {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.publication-title {
+  margin: var(--space-xxs) 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .hero-photo {
+    max-width: 280px;
+    order: -1;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat {
+    padding: var(--space-md);
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .publication {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}
