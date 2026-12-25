@@ -9,6 +9,7 @@ export const blog = {
   sectionLabel: 'Jupyter Notebooks',
   conceptsLabel: 'Concepts Covered',
   linkLabel: 'Open Notebook',
+  sourceLabel: 'Source on GitHub',
   tutorials: [
     {
       title: 'Laplace Approximation for Logistic Regression',
@@ -21,6 +22,8 @@ export const blog = {
         'Posterior Estimation',
         'Bayesian Inference',
       ],
+      /** The rendered notebook, served from public/notebooks. */
+      page: 'notebooks/LaplaceApproximationLogisticRegression.html',
       url: 'https://github.com/Geist2307/DS-Tutorials/blob/master/Notebooks/LaplaceApproximationLogisticRegression.ipynb',
     },
     {
@@ -35,6 +38,8 @@ export const blog = {
         'Mean Field Variational Inference',
         'Fixed Basis Functions',
       ],
+      /** The rendered notebook, served from public/notebooks. */
+      page: 'notebooks/FixedBasisRegression_Bayesian.html',
       url: 'https://github.com/Geist2307/DS-Tutorials/blob/master/Notebooks/FixedBasisRegression_Bayesian.ipynb',
     },
     {
@@ -49,6 +54,8 @@ export const blog = {
         'Uncertainty Estimation',
         'GLM Comparison',
       ],
+      /** The rendered notebook, served from public/notebooks. */
+      page: 'notebooks/BayesLogReg_Metropolis.html',
       url: 'https://github.com/Geist2307/DS-Tutorials/blob/master/Notebooks/BayesLogReg_Metropolis.ipynb',
     },
   ],

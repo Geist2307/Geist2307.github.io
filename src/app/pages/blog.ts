@@ -35,6 +35,11 @@ import { PageHeader } from '../ui/page-header';
     .concepts {
       margin: var(--space-xs) 0 var(--space-md);
     }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+    }
     .coming-soon {
       display: flex;
       align-items: center;
@@ -81,9 +86,14 @@ import { PageHeader } from '../ui/page-header';
                   <li class="chip">{{ concept }}</li>
                 }
               </ul>
-              <a class="link" [href]="tutorial.url" target="_blank" rel="noopener">
-                {{ blog.linkLabel }} <app-icon name="external" [size]="14" />
-              </a>
+              <div class="links">
+                <a class="link" [href]="tutorial.page" target="_blank" rel="noopener">
+                  {{ blog.linkLabel }} <app-icon name="external" [size]="14" />
+                </a>
+                <a class="link secondary" [href]="tutorial.url" target="_blank" rel="noopener">
+                  <app-icon name="github" [size]="14" /> {{ blog.sourceLabel }}
+                </a>
+              </div>
             </div>
           </article>
         }
