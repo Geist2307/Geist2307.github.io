@@ -53,6 +53,15 @@ export const home = {
         badge: '2:1 Honours',
       },
       {
+        icon: 'message',
+        period: '2020 – 2022',
+        title: 'MA Semiotics',
+        place: 'University of Tartu',
+        description:
+          'Semiotics is the study of logic, signs and communication. In retrospect, studying semiotics seems less like a detour and more like an essential stepping stone: building great products in the age of AI requires more than technical acumen — it takes the ability to understand the systems of language and thought that make for good customer experiences.',
+        badge: 'Grade B',
+      },
+      {
         icon: 'eye',
         period: 'Aug 2022 – Jul 2023',
         title: 'Junior Research Fellow — Computational Imaging',
