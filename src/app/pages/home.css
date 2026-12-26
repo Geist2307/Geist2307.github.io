@@ -82,39 +82,130 @@
   line-height: 1.75;
 }
 
-/* ── Timeline ───────────────────────────────────────────── */
+/* ── Timeline: one card at a time, on a wheel ───────────── */
 
-.timeline {
+.wheel {
   display: grid;
   gap: var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+/* Earlier on the left, later on the right, the place on the wheel between them. */
+.wheel-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.wheel-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--control-md);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.wheel-step--later {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.wheel-step:hover {
+  background: var(--brand-tint);
+  border-color: var(--control-stroke);
+}
+
+.wheel-step[aria-disabled='true'] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.wheel-step[aria-disabled='true']:hover {
+  border-color: var(--stroke);
+}
+
+.wheel-step[aria-disabled='true'] .wheel-arrow {
+  visibility: hidden;
+}
+
+.wheel-step-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wheel-step-text {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wheel-arrow {
+  flex: none;
+  color: var(--brand-primary);
+}
+
+.wheel-arrow--left {
+  transform: rotate(180deg);
+}
+
+.wheel-stage {
+  perspective: 1200px;
 }
 
 .timeline-item {
-  position: relative;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: var(--space-md);
   align-items: start;
 }
 
-/* The line that joins one badge to the next. */
-.timeline-item:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 19px;
-  top: 40px;
-  bottom: calc(-1 * var(--space-md));
-  width: 2px;
-  background: var(--stroke);
+.timeline-item[hidden] {
+  display: none;
+}
+
+.timeline-item.enter-from-left {
+  animation: turn-from-left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.timeline-item.enter-from-right {
+  animation: turn-from-right 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes turn-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-48px) rotateY(18deg) scale(0.97);
+  }
+}
+
+@keyframes turn-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px) rotateY(-18deg) scale(0.97);
+  }
 }
 
 .timeline-card {
   display: grid;
   gap: var(--space-xxs);
   justify-items: start;
+  box-shadow: var(--elevation-float);
 }
 
 .timeline-desc {
@@ -170,6 +261,24 @@
 }
 
 @media (max-width: 640px) {
+  .wheel-nav {
+    gap: var(--space-xs);
+  }
+
+  .wheel-step {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  /* Narrow screens: the label and the arrow say enough. */
+  .wheel-step[aria-disabled='false'] .wheel-step-text {
+    display: none;
+  }
+
+  .wheel-step[aria-disabled='true'] .wheel-step-text {
+    white-space: normal;
+    font-size: 12px;
+  }
+
   .about {
     padding: var(--space-lg) var(--space-md);
   }

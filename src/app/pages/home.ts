@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { home } from '../content/home';
 import { site } from '../content/site';
 import { Icon } from '../ui/icon';
@@ -61,22 +61,73 @@ import { SectionHeader } from '../ui/section-header';
 
     <section class="section wrap">
       <app-section-header [label]="home.timeline.label" [title]="home.timeline.title" />
-      <ol class="timeline">
-        @for (item of home.timeline.items; track item.title) {
-          <li class="timeline-item">
-            <span class="icon-badge"><app-icon [name]="item.icon" [size]="18" /></span>
-            <div class="card timeline-card">
-              <p class="overline">{{ item.period }}</p>
-              <h3 class="title-m">{{ item.title }}</h3>
-              <p class="caption secondary">{{ item.place }}</p>
-              <p class="timeline-desc">{{ item.description }}</p>
-              @if (item.badge) {
-                <span class="chip chip--fill">{{ item.badge }}</span>
+      <div
+        class="wheel"
+        (keydown.arrowLeft)="step(1, $event)"
+        (keydown.arrowRight)="step(-1, $event)"
+      >
+        <div class="wheel-nav">
+          <button
+            class="wheel-step"
+            type="button"
+            [attr.aria-disabled]="!earlier()"
+            (click)="step(1)"
+          >
+            <app-icon class="wheel-arrow wheel-arrow--left" name="arrow-right" [size]="18" />
+            <span class="wheel-step-body">
+              @if (earlier(); as item) {
+                <span class="overline">{{ home.timeline.earlierLabel }}</span>
+                <span class="wheel-step-text">{{ item.period }} · {{ item.title }}</span>
+              } @else {
+                <span class="wheel-step-text">{{ home.timeline.atStart }}</span>
               }
-            </div>
-          </li>
-        }
-      </ol>
+            </span>
+          </button>
+
+          <span class="wheel-count caption secondary">
+            {{ timeline.length - active() }} / {{ timeline.length }}
+          </span>
+
+          <button
+            class="wheel-step wheel-step--later"
+            type="button"
+            [attr.aria-disabled]="!later()"
+            (click)="step(-1)"
+          >
+            <span class="wheel-step-body">
+              @if (later(); as item) {
+                <span class="overline">{{ home.timeline.laterLabel }}</span>
+                <span class="wheel-step-text">{{ item.period }} · {{ item.title }}</span>
+              } @else {
+                <span class="wheel-step-text">{{ home.timeline.atLatest }}</span>
+              }
+            </span>
+            <app-icon class="wheel-arrow" name="arrow-right" [size]="18" />
+          </button>
+        </div>
+
+        <div class="wheel-stage" aria-live="polite">
+          @for (item of timeline; track item.title; let i = $index) {
+            <article
+              class="timeline-item"
+              [hidden]="i !== active()"
+              [class.enter-from-right]="i === active() && direction() === -1"
+              [class.enter-from-left]="i === active() && direction() === 1"
+            >
+              <span class="icon-badge"><app-icon [name]="item.icon" [size]="18" /></span>
+              <div class="card timeline-card">
+                <p class="overline">{{ item.period }}</p>
+                <h3 class="title-m">{{ item.title }}</h3>
+                <p class="caption secondary">{{ item.place }}</p>
+                <p class="timeline-desc">{{ item.description }}</p>
+                @if (item.badge) {
+                  <span class="chip chip--fill">{{ item.badge }}</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
     </section>
 
     <section class="section wrap">
@@ -120,4 +171,23 @@ import { SectionHeader } from '../ui/section-header';
 export class HomePage {
   protected readonly home = home;
   protected readonly site = site;
+
+  /** The journey, latest first: the wheel opens on the current role. */
+  protected readonly timeline = [...home.timeline.items].reverse();
+  protected readonly active = signal(0);
+  /** Which way the last step went, so the card turns in from that side. */
+  protected readonly direction = signal<-1 | 0 | 1>(0);
+  protected readonly later = computed(() => this.timeline[this.active() - 1]);
+  protected readonly earlier = computed(() => this.timeline[this.active() + 1]);
+
+  protected step(by: -1 | 1, event?: Event): void {
+    const next = this.active() + by;
+    if (next < 0 || next >= this.timeline.length) {
+      return;
+    }
+    // The arrow keys turn the wheel and leave the page where it is.
+    event?.preventDefault();
+    this.direction.set(by);
+    this.active.set(next);
+  }
 }

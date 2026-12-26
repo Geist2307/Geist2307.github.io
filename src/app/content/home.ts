@@ -26,6 +26,12 @@ export const home = {
   timeline: {
     label: 'Career path',
     title: 'The Journey So Far',
+    /** The two steps of the wheel, and what they say at either end. */
+    laterLabel: 'Later',
+    earlierLabel: 'Earlier',
+    atLatest: 'Latest step',
+    atStart: 'Where it started',
+    /** The items are listed oldest first; the page opens on the last one. */
     items: [
       {
         icon: 'award',
@@ -71,6 +77,33 @@ export const home = {
         description:
           'Graduated with Distinction (highest classification), GPA 18.1/20. Dissertation: Practical Bayesian Neural Networks that can be compressed up to 90% with no significant accuracy loss which opens the posibility of deplyoment on edge devices. End-to-end ML workflows with PyTorch, PySpark, and Scikit-Learn on real, anonymized datasets. In CS5959 (End-to-End Machinbe Learning) and CS5939 (Data-Driven Systems) I created end-to-end workflow for the full ML cicle, from problem definition and EDA to tuning models and deploying them',
         badge: "Distinction · Dean's List ×2",
+      },
+      {
+        icon: 'chart',
+        period: 'Sept 2025 – Jan 2026',
+        title: 'Data Analyst',
+        place: 'Car Rental Gateway · Tartu, Estonia',
+        description:
+          'Designed reporting workflows via Python and SQL for car rental KPI monitoring, built to be reproducible and auditable.',
+        badge: '',
+      },
+      {
+        icon: 'cpu',
+        period: 'Feb 2026 – Apr 2026',
+        title: 'AI Engineer (Contributor)',
+        place: 'Maxibook · Early-stage startup, remote',
+        description:
+          "Designed and implemented several core components of Maxibook's platform, particularly the AI engine behind its adaptive learning capabilities, including an end-to-end evaluation pipeline focused on prompt and hyperparameter tuning.",
+        badge: '',
+      },
+      {
+        icon: 'home',
+        period: 'Jun 2026 – Present',
+        title: 'AI Product Engineer',
+        place: 'Rendin · Tallinn, Estonia',
+        description:
+          'Designed and build the AI agents at the core of the Tanuma product, balancing cost, latency and intelligence. I report directly to the CTO and work closely with co-founders on the main product. Gave the internal property assistant that Operations relies on financial and book-keeping tools and the ability to ask for clarification, with deterministic retrieval that eliminated duplicate costs and hallucination. Built the tanuma furniture search tool for the main agent with the co-founders. Designed and implemented the AI consultation workflow — from video consultation to clean, well-vetted quotes — from first prototype to production.',
+        badge: 'Present',
       },
     ] as TimelineItem[],
   },
