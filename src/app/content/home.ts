@@ -113,34 +113,32 @@ export const home = {
     title: 'Skills & Technologies',
     groups: [
       {
+        icon: 'cpu',
+        name: 'AI-based Agentic Systems',
+      },
+      {
         icon: 'activity',
         name: 'Bayesian & Probabilistic ML',
-        tags: ['Bayesian Neural Nets', 'Fixed Basis Expansion', 'Bayesian Logistic Rregression'],
       },
       {
         icon: 'layers',
         name: 'Deep Learning',
-        tags: ['PyTorch', 'CNNs', 'GANs', 'YOLO', 'Transformers', 'AutoEncoders'],
       },
       {
         icon: 'chart',
         name: 'Classical ML & Data',
-        tags: ['Scikit-Learn', 'PySpark', 'Pandas', 'NumPy', 'Dash', 'Plotly'],
       },
       {
         icon: 'image',
         name: 'Computer Vision',
-        tags: ['Image reconstruction', 'Deconvolution', 'Holography', 'MATLAB'],
       },
       {
         icon: 'code',
         name: 'Programming',
-        tags: ['Python', 'Julia', 'MATLAB', 'SQL', 'Git'],
       },
       {
         icon: 'message',
         name: 'Communication',
-        tags: ['Stakeholder reporting', 'Conference talks', 'Workshop facilitation'],
       },
     ] as SkillGroup[],
   },
@@ -179,5 +177,4 @@ export interface TimelineItem {
 export interface SkillGroup {
   icon: IconName;
   name: string;
-  tags: string[];
 }

@@ -135,15 +135,8 @@ import { SectionHeader } from '../ui/section-header';
       <div class="skills">
         @for (group of home.skills.groups; track group.name) {
           <div class="card skill">
-            <div class="skill-head">
-              <span class="icon-badge"><app-icon [name]="group.icon" [size]="18" /></span>
-              <h3 class="body-emphasis">{{ group.name }}</h3>
-            </div>
-            <ul class="chips">
-              @for (tag of group.tags; track tag) {
-                <li class="chip">{{ tag }}</li>
-              }
-            </ul>
+            <span class="icon-badge"><app-icon [name]="group.icon" [size]="18" /></span>
+            <h3 class="body-emphasis">{{ group.name }}</h3>
           </div>
         }
       </div>

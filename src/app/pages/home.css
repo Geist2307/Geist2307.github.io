@@ -220,11 +220,10 @@
   gap: var(--space-md);
 }
 
-.skill-head {
+.skill {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-bottom: var(--space-md);
 }
 
 /* ── Publications ───────────────────────────────────────── */
