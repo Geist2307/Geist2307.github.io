@@ -13,11 +13,8 @@ export const projects = {
   },
 
   openSource: {
-    filterLabel: 'Filter',
-    allLabel: 'All',
     loading: 'Loading projects from GitHub…',
     empty: 'No projects found yet — check back soon.',
-    emptyTopic: 'No projects with this topic yet.',
     error: "Couldn't load projects right now.",
     errorLink: 'View on GitHub',
     cardLink: 'View on GitHub',

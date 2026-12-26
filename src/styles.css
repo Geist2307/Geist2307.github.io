@@ -317,28 +317,6 @@ mark {
   color: var(--text-secondary);
 }
 
-/* A chip that is a button: the filter on the Projects page. */
-button.chip {
-  border: 1px solid var(--stroke);
-  background: var(--surface);
-  font-family: inherit;
-  min-height: 36px;
-  padding: 6px 14px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-button.chip:hover {
-  background: var(--brand-tint);
-}
-
-button.chip[aria-pressed='true'] {
-  background: var(--brand-fill);
-  border-color: var(--brand-fill);
-  color: var(--on-fill);
-  font-weight: 600;
-}
-
 /* ── Icon badge ─────────────────────────────────────────── */
 
 .icon-badge {

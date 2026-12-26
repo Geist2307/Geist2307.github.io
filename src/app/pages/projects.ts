@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  afterNextRender,
-  computed,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, signal } from '@angular/core';
 import { languageColors, projects } from '../content/projects';
 import { site } from '../content/site';
 import { Icon, IconName } from '../ui/icon';
@@ -21,8 +15,6 @@ interface Repo {
 
 type LoadState = 'loading' | 'loaded' | 'error';
 
-const ALL = 'all';
-
 @Component({
   selector: 'app-projects',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,30 +28,6 @@ const ALL = 'all';
     />
 
     <div class="section wrap">
-      @if (topics().length) {
-        <div class="filter" role="group" [attr.aria-label]="projects.openSource.filterLabel">
-          <span class="overline">{{ projects.openSource.filterLabel }}</span>
-          <button
-            class="chip"
-            type="button"
-            [attr.aria-pressed]="activeTopic() === all"
-            (click)="activeTopic.set(all)"
-          >
-            {{ projects.openSource.allLabel }}
-          </button>
-          @for (topic of topics(); track topic) {
-            <button
-              class="chip"
-              type="button"
-              [attr.aria-pressed]="activeTopic() === topic"
-              (click)="activeTopic.set(topic)"
-            >
-              {{ topic }}
-            </button>
-          }
-        </div>
-      }
-
       @switch (state()) {
         @case ('loading') {
           <div class="card state" role="status">
@@ -76,9 +44,9 @@ const ALL = 'all';
           </div>
         }
         @default {
-          @if (visible().length) {
+          @if (repos().length) {
             <div class="grid">
-              @for (repo of visible(); track repo.html_url) {
+              @for (repo of repos(); track repo.html_url) {
                 <article class="card card--hover project">
                   <div class="project-top">
                     <span class="icon-badge"><app-icon [name]="repoIcon(repo)" [size]="18" /></span>
@@ -108,13 +76,7 @@ const ALL = 'all';
             </div>
           } @else {
             <div class="card state">
-              <p class="secondary">
-                {{
-                  activeTopic() === all
-                    ? projects.openSource.empty
-                    : projects.openSource.emptyTopic
-                }}
-              </p>
+              <p class="secondary">{{ projects.openSource.empty }}</p>
             </div>
           }
         }
@@ -163,22 +125,9 @@ const ALL = 'all';
 export class ProjectsPage {
   protected readonly projects = projects;
   protected readonly site = site;
-  protected readonly all = ALL;
 
   protected readonly state = signal<LoadState>('loading');
-  protected readonly activeTopic = signal(ALL);
-  private readonly repos = signal<Repo[]>([]);
-
-  protected readonly topics = computed(() => [
-    ...new Set(this.repos().flatMap((repo) => repo.topics ?? [])),
-  ]);
-
-  protected readonly visible = computed(() => {
-    const topic = this.activeTopic();
-    return topic === ALL
-      ? this.repos()
-      : this.repos().filter((repo) => repo.topics?.includes(topic));
-  });
+  protected readonly repos = signal<Repo[]>([]);
 
   constructor() {
     // The list is live, so it loads in the browser and not while the page is prerendered.
