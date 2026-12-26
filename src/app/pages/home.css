@@ -14,7 +14,6 @@
 }
 
 .hero-name {
-  margin-top: var(--space-sm);
   font-size: clamp(40px, 6.5vw, 64px);
   font-weight: 700;
   line-height: 1.05;
@@ -45,13 +44,6 @@
   border-color: var(--control-stroke);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xl);
-}
-
 .hero-photo {
   padding: var(--space-xs);
   background: var(--surface);
@@ -70,9 +62,24 @@
 
 /* ── About ──────────────────────────────────────────────── */
 
+.about {
+  padding: var(--space-xl);
+}
+
+.about-title {
+  margin-top: var(--space-xs);
+  max-width: 720px;
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 .about-body {
-  max-width: 860px;
-  margin-bottom: var(--space-lg);
+  max-width: 760px;
+  margin-top: var(--space-lg);
+  line-height: 1.75;
 }
 
 /* ── Timeline ───────────────────────────────────────────── */
@@ -163,6 +170,10 @@
 }
 
 @media (max-width: 640px) {
+  .about {
+    padding: var(--space-lg) var(--space-md);
+  }
+
   .skills {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -170,9 +181,5 @@
   .publication {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .hero-actions .btn {
-    flex: 1 1 100%;
   }
 }

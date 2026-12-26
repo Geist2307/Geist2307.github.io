@@ -2,32 +2,25 @@ import { IconName } from '../ui/icon';
 
 /**
  * Text of the home page. Edit the strings here; the layout picks them up.
- * `about.body` may use <strong>…</strong> for emphasis.
+ * `about.body` may use <strong>…</strong> for emphasis, and `about.title`
+ * <mark>…</mark> for the highlighted words.
  */
 export const home = {
   hero: {
-    eyebrow: 'AI Product Engineer',
     nameLines: ['Andrei-Ioan', 'Bleahu'],
     tagline: 'Creating robust AI products.',
     photo: 'AI.jpg',
     photoAlt: 'Andrei-Ioan Bleahu',
-    projectsLabel: 'View Projects',
   },
 
   about: {
-    title: 'AI Product Engineer. My journey from Physics to building AI products',
+    eyebrow: 'AI Product Engineer',
+    title: 'My journey from Physics to <mark>building AI products</mark>',
     body: `As a teenager I had a curious nature. Believing that physics is key to understanding our world, I started out by distinguishing  myself in Romania's <strong>National Physics Olympiads</strong>. Then, I trained as a physicist at Southampton, and after completing a master in Semiotics, 
     I joined the University of Tartu as a <strong>Junior Research Fellow</strong>  in computational imaging.
      Publishing in peer-reviewed optics journals meant solving real technical challenges, but the results were interesting for restricted academic audiences. I wanted to use my skills to reach real customers, so I pivoted fully into data science by completing an <strong>MSc with Distinction at the University of St Andrews</strong>. 
      My dissertation was a very useful engineering exercise in Machine Learning, as I implemented and evaluated  Bayesian Neural Networks, discovering that they can be compressed up to <strong>90%</strong> by using Bayesian rather than Frequentist methods.  Practically, this means smaller, more efficient models with no significant loss of performance.
      My education in Data Science and Machine Learning allowed to pursue real engineering roles in industry, and today I am very fortunate to build AI products at Tanuma by Rendin. combining my passion for AI with my desire to bringing reliable renovation assitants to every home.`,
-    pills: [
-      'Bayesian ML',
-      'Computer Vision',
-      'GANs & AutoEncoders',
-      'AI Agents',
-      'TypeScript',
-    ],
   },
 
   timeline: {

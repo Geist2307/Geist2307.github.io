@@ -180,6 +180,16 @@ img {
   color: var(--text-secondary);
 }
 
+/* A marker stroke under the lower half of the words, as on the Tanuma site. */
+mark {
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  background: linear-gradient(to bottom, transparent 58%, var(--gold-light) 58%);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* ── Card ───────────────────────────────────────────────── */
 
 .card {

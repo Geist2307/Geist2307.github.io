@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { home } from '../content/home';
 import { site } from '../content/site';
 import { Icon } from '../ui/icon';
@@ -8,13 +7,12 @@ import { SectionHeader } from '../ui/section-header';
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, SectionHeader],
+  imports: [Icon, SectionHeader],
   styleUrl: './home.css',
   template: `
     <section class="hero">
       <div class="wrap hero-inner">
         <div>
-          <p class="overline">{{ home.hero.eyebrow }}</p>
           <h1 class="hero-name">
             @for (line of home.hero.nameLines; track line) {
               <span>{{ line }}</span>
@@ -39,15 +37,6 @@ import { SectionHeader } from '../ui/section-header';
               </span>
             </li>
           </ul>
-
-          <div class="hero-actions">
-            <a class="btn btn--primary" [href]="site.cvPath" download>
-              <app-icon name="download" /> {{ site.cvLabel }}
-            </a>
-            <a class="btn btn--secondary" routerLink="/portfolio">
-              {{ home.hero.projectsLabel }} <app-icon name="arrow-right" />
-            </a>
-          </div>
         </div>
 
         <div class="hero-photo">
@@ -63,14 +52,10 @@ import { SectionHeader } from '../ui/section-header';
     </section>
 
     <section class="section wrap">
-      <app-section-header [title]="home.about.title" />
       <div class="card about">
+        <p class="overline">{{ home.about.eyebrow }}</p>
+        <h2 class="about-title" [innerHTML]="home.about.title"></h2>
         <p class="about-body" [innerHTML]="home.about.body"></p>
-        <ul class="chips">
-          @for (pill of home.about.pills; track pill) {
-            <li class="chip chip--tint">{{ pill }}</li>
-          }
-        </ul>
       </div>
     </section>
 
