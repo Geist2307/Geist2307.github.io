@@ -68,26 +68,6 @@
   border-radius: var(--radius-xs);
 }
 
-/* ── Stats ──────────────────────────────────────────────── */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
-}
-
-.stat {
-  padding: var(--space-md) var(--space-lg);
-}
-
-.stat-value {
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
 /* ── About ──────────────────────────────────────────────── */
 
 .about-body {
@@ -177,10 +157,6 @@
     order: -1;
   }
 
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -189,14 +165,6 @@
 @media (max-width: 640px) {
   .skills {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .stat {
-    padding: var(--space-md);
-  }
-
-  .stat-value {
-    font-size: 22px;
   }
 
   .publication {

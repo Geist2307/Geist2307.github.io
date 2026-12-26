@@ -62,17 +62,8 @@ import { SectionHeader } from '../ui/section-header';
       </div>
     </section>
 
-    <section class="wrap stats" aria-label="Highlights">
-      @for (stat of home.stats; track stat.label) {
-        <div class="card stat">
-          <p class="stat-value">{{ stat.value }}</p>
-          <p class="caption secondary">{{ stat.label }}</p>
-        </div>
-      }
-    </section>
-
     <section class="section wrap">
-      <app-section-header [label]="home.about.label" [title]="home.about.title" />
+      <app-section-header [title]="home.about.title" />
       <div class="card about">
         <p class="about-body" [innerHTML]="home.about.body"></p>
         <ul class="chips">

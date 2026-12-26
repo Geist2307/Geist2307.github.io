@@ -14,21 +14,13 @@ export const home = {
     projectsLabel: 'View Projects',
   },
 
-  stats: [
-    { value: 'Distinction', label: 'MSc Data Science · St Andrews' },
-    { value: '2×', label: "Dean's List (90%+ avg)" },
-    { value: '2.1', label: 'MPhys Physics · Southampton' },
-    { value: '2', label: 'Peer-reviewed publications' },
-  ],
-
   about: {
-    label: 'Who I am',
-    title: 'AI Engineer, from Physics to building products',
-    body: `As a teenager I had a curious nature. Believing that physics is key to understanding our world, I started out by distinguishing  myself in Romania's <strong>National Physics Olympiads</strong>. Then, I trained as a physicist at Southampton, and after completed a master in Semiotics, 
-    I ended up doing computational imaging research as a <strong>Junior Research Fellow</strong> at the University of Tartu
-     Publishing in peer-reviewed optics journals meant solving real technical challenges, but for small academic audiences. I wanted to use my skills for commercial impact, so I pivoted fully into data science by completing an <strong>MSc with Distinction at the University of St Andrews</strong>. 
-     My dissertation was a great engineering exercise, as I experimented with  Bayesian Neural Networks showing that can be compressed up to <strong>90%</strong> compared to Frequentist methods, meaning smaller, more efficient models with no loss of performance.
-     This allowed to pursue real engineering roles in industry, and today I am very fortunate to build AI products at Tanuma by Rendin. combining my passion for AI with my desire to contribute to revolutionary products.`,
+    title: 'AI Product Engineer. My journey from Physics to building AI products',
+    body: `As a teenager I had a curious nature. Believing that physics is key to understanding our world, I started out by distinguishing  myself in Romania's <strong>National Physics Olympiads</strong>. Then, I trained as a physicist at Southampton, and after completing a master in Semiotics, 
+    I joined the University of Tartu as a <strong>Junior Research Fellow</strong>  in computational imaging.
+     Publishing in peer-reviewed optics journals meant solving real technical challenges, but the results were interesting for restricted academic audiences. I wanted to use my skills to reach real customers, so I pivoted fully into data science by completing an <strong>MSc with Distinction at the University of St Andrews</strong>. 
+     My dissertation was a very useful engineering exercise in Machine Learning, as I implemented and evaluated  Bayesian Neural Networks, discovering that they can be compressed up to <strong>90%</strong> by using Bayesian rather than Frequentist methods.  Practically, this means smaller, more efficient models with no significant loss of performance.
+     My education in Data Science and Machine Learning allowed to pursue real engineering roles in industry, and today I am very fortunate to build AI products at Tanuma by Rendin. combining my passion for AI with my desire to bringing reliable renovation assitants to every home.`,
     pills: [
       'Bayesian ML',
       'Computer Vision',
